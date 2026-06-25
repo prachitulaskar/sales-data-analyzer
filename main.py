@@ -1,5 +1,38 @@
+import csv
 import numpy as np
+
 sales = []
+
+def save_sales():
+    with open("sales.csv", "w", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=["Product Name", "Quantity", "Price", "Revenue"]
+        )
+
+        writer.writeheader()
+        writer.writerows(sales)
+
+def load_sales():
+    global sales
+
+    try:
+        with open("sales.csv", "r") as file:
+            reader = csv.DictReader(file)
+
+            sales = []
+
+            for row in reader:
+                sales.append({
+                    "Product Name": row["Product Name"],
+                    "Quantity": int(row["Quantity"]),
+                    "Price": int(row["Price"]),
+                    "Revenue": int(row["Revenue"])
+                })
+
+    except FileNotFoundError:
+        sales = []
+
 
 def add_sales_record():
     name = input("Enter the product name: ")
@@ -16,6 +49,8 @@ def add_sales_record():
     }
     
     sales.append(record)
+    save_sales()
+
     print("The records are added successfully!")
 
 def view_records():
@@ -134,6 +169,7 @@ def main():
             print("Invalid choice")
 
 if __name__ == "__main__":
+    load_sales()
     main()
             
 
